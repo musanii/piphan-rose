@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Custom scrollbar ───────────────────────── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #ECEEF2; }
+::-webkit-scrollbar-thumb { background: #2C5FAF; border-radius: 3px; }
+
+/* ─── Scroll reveal classes ──────────────────── */
+.reveal, .reveal-l, .reveal-r {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1);
+}
+.reveal-l { transform: translateX(-28px); }
+.reveal-r { transform: translateX(28px); }
+.reveal.in, .reveal-l.in, .reveal-r.in {
+    opacity: 1;
+    transform: translate(0);
+}
+
+/* ─── Nav scrolled state ─────────────────────── */
+#mainNav.scrolled { box-shadow: 0 4px 28px rgba(26,58,107,.12); }
+
+/* ─── Back-to-top button ─────────────────────── */
+#back-top { opacity: 0; transform: translateY(20px); }
+#back-top.opacity-100 { opacity: 1; }
+#back-top.translate-y-0 { transform: translateY(0); }
+
+/* ─── CSS Variables for use in inline styles ─── */
+:root {
+    --royal:        #1A3A6B;
+    --royal-mid:    #234B8A;
+    --royal-bright: #2C5FAF;
+    --royal-light:  #4A7DD4;
+    --royal-pale:   #D6E4F7;
+    --royal-ghost:  #EEF4FD;
+    --gold:         #C9A84C;
+    --gold-lt:      #E8C97A;
+}
